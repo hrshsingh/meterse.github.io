@@ -122,7 +122,7 @@ window.DECK_CONFIG = {
       },
       {
         title: "Municipal ICCC Blind Spot",
-        detail: "Smart Cities invested crores in ICCCs tracking only buses and metros, leaving autos, tempos, and last-mile feeders completely untracked."
+        detail: "Chalo with over 35 contracts and bharat taxi with taxi union stops at bus ticketing; MeterSe unifies buses and autos with offline hardware distance metering."
       }
     ]
   },
@@ -184,15 +184,15 @@ window.DECK_CONFIG = {
   funding: {
     eyebrow: "FUEL FOR THE NEXT MILE",
     heading: "The ask.",
-    amount: 2500000,
+    amount: 5000000,
     currency: "INR",
    
     items: [
       { category: "HARDWARE & TOOLING", percent: 35, color: "#3B82F6" },
       { category: "DRIVER ONBOARDING", percent: 25, color: "#60A5FA" },
-      { category: "CORE ENGINEERING", percent: 20, color: "#34D399" },
-      { category: "METROLOGY & AIS-140", percent: 12, color: "#FBBF24" },
-      { category: "OPERATIONS & WORKING CAP", percent: 8, color: "#FB7185" }
+      { category: "CORE ENGINEERING", percent: 16, color: "#34D399" },
+      { category: "METROLOGY & AIS-140", percent: 14, color: "#FBBF24" },
+      { category: "OPERATIONS & WORKING CAP", percent: 10, color: "#FB7185" }
     ]
   },
   thanks: {
