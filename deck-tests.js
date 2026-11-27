@@ -90,7 +90,10 @@ let browser;
     assert.ok(Math.abs(item.trail - item.percent * 10) < .01);
     assert.equal(item.visible, "1");
   });
-  assert.equal(await page.locator("#fund-value").textContent(), "$1,000,000");
+  const expectedAmount = await page.evaluate(() => new Intl.NumberFormat("en-US", {
+    style: "currency", currency: DECK_CONFIG.funding.currency, maximumFractionDigits: 0
+  }).format(DECK_CONFIG.funding.amount));
+  assert.equal(await page.locator("#fund-value").textContent(), expectedAmount);
   await page.screenshot({ path: `${root}/funding-final.png` });
   await page.keyboard.press("ArrowLeft");
   assert.equal(await page.locator("#fund-label-4").evaluate(el => getComputedStyle(el).opacity), "0");
@@ -115,8 +118,8 @@ let browser;
   await page.keyboard.press("p");
   const popup = await popupPromise;
   assert.equal(popup.url(), "about:blank");
-  assert.match(await popup.locator("#notes-value").textContent(), /customer pain/);
-  assert.match(await popup.locator("#current-value").textContent(), /PAIN POINT 03/);
+  assert.equal(await popup.locator("#notes-value").textContent(), await page.evaluate(() => DECK_CONFIG.slides[2].notes));
+  assert.equal(await popup.locator("#current-value").textContent(), await page.evaluate(() => DECK_CONFIG.problem.items[2].title));
   assert.match(await popup.locator("#timer-value").textContent(), /^\d\d:\d\d:\d\d$/);
   await popup.locator("#prev").click();
   assert.equal((await page.evaluate(() => MeterSeDeck.getState())).step, 2);
