@@ -8,7 +8,7 @@ window.DECK_CONFIG = {
     facts: [
       "JHANSI, UP · TIER-2/3 TRANSIT",
       "UNIFIED: AUTOS · CABS · BUSES",
-      "OPEN MOBILITY: NAMMA YATRI & BHARAT TAXI WAVE"
+      "OPEN MOBILITY: CHALO , NAMMA YATRI and BHARAT TAXI WAVE"
     ]
   },
   ui: {
